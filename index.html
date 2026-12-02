@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#eceae6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18191b" media="(prefers-color-scheme: dark)">
+<title>Elektronická účtenka</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg: #eceae6;
+    --paper: #ffffff;
+    --ink: #1d1d1f;
+    --muted: #6b6b70;
+    --line: #e3e1dc;
+    --accent: #1f6f4a;
+    --accent-soft: #e7f2ec;
+    --danger: #a3302a;
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 28px rgba(0,0,0,.08);
+    --btn-bg: #1d1d1f;
+    --btn-ink: #ffffff;
+    --btn2-bg: #ffffff;
+    --btn2-ink: #1d1d1f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #18191b;
+      --paper: #242528;
+      --ink: #ececee;
+      --muted: #a0a0a6;
+      --line: #36373b;
+      --accent: #6fcf9c;
+      --accent-soft: #1f3329;
+      --danger: #f08a82;
+      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 28px rgba(0,0,0,.35);
+      --btn-bg: #ececee;
+      --btn-ink: #18191b;
+      --btn2-bg: #2e2f33;
+      --btn2-ink: #ececee;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    padding: 24px 16px calc(32px + env(safe-area-inset-bottom));
+  }
+  .wrap { max-width: 440px; margin: 0 auto; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  /* Papírová účtenka se zoubkovaným spodním okrajem */
+  .receipt, .message {
+    background: var(--paper);
+    border-radius: 14px 14px 0 0;
+    box-shadow: var(--shadow);
+    padding: 24px 20px 32px;
+    overflow-wrap: anywhere;
+    -webkit-mask: radial-gradient(circle 7px at 50% 100%, transparent 6.5px, #000 7px) 0 100% / 18px 100% repeat-x;
+            mask: radial-gradient(circle 7px at 50% 100%, transparent 6.5px, #000 7px) 0 100% / 18px 100% repeat-x;
+  }
+  .seller { text-align: center; padding-bottom: 16px; border-bottom: 1px dashed var(--line); }
+  .seller-name { font-size: 1.25rem; line-height: 1.25; margin: 0 0 6px; font-weight: 700; letter-spacing: -.01em; }
+  .seller-line { margin: 0; color: var(--muted); font-size: .9rem; }
+
+  .meta { padding: 16px 0; border-bottom: 1px dashed var(--line); text-align: center; }
+  .doc-title { font-size: 1rem; margin: 0 0 4px; font-weight: 600; }
+  .meta-line { margin: 0; color: var(--muted); font-size: .9rem; }
+
+  .items { width: 100%; border-collapse: collapse; margin: 8px 0 4px; font-variant-numeric: tabular-nums; }
+  .items th {
+    font-size: .75rem; text-transform: uppercase; letter-spacing: .06em;
+    color: var(--muted); font-weight: 600; padding: 8px 0 6px; text-align: left;
+  }
+  .items td { padding: 9px 0; border-top: 1px solid var(--line); vertical-align: top; }
+  .items tbody tr:first-child td { border-top: 0; }
+  .items .col-total { text-align: right; white-space: nowrap; padding-left: 12px; }
+  .item-name { display: block; font-weight: 500; }
+  .item-qty { display: block; color: var(--muted); font-size: .85rem; }
+
+  .sums { border-top: 1px dashed var(--line); padding-top: 12px; font-variant-numeric: tabular-nums; }
+  .row { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; font-size: .95rem; }
+  .row-label { color: var(--muted); }
+  .row-value { text-align: right; white-space: nowrap; }
+  .discount .row-value { color: var(--accent); font-weight: 600; }
+  .discount-text { display: block; font-size: .85rem; color: var(--accent); }
+  .total {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+    margin: 10px 0 8px; padding: 12px 14px; border-radius: 10px; background: var(--accent-soft);
+  }
+  .total-label { font-weight: 600; }
+  .total-value { font-size: 1.6rem; font-weight: 750; letter-spacing: -.02em; white-space: nowrap; }
+
+  .eet { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); }
+  .eet-title { font-size: .95rem; margin: 0 0 8px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .eet-title::before {
+    content: "✓"; display: inline-grid; place-items: center; width: 20px; height: 20px;
+    border-radius: 50%; background: var(--accent); color: var(--paper); font-size: .75rem; font-weight: 700;
+  }
+  .eet-list { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: .85rem; }
+  .eet-list dt { color: var(--muted); }
+  .eet-list dd { margin: 0; min-width: 0; }
+  .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .8rem; word-break: break-all; }
+
+  .note { margin: 20px 0 0; text-align: center; color: var(--muted); font-size: .78rem; }
+
+  .message { text-align: center; }
+  .message-title { font-size: 1.2rem; margin: 0 0 10px; }
+  .message p { margin: 0 0 10px; color: var(--muted); }
+  .message.error .message-title { color: var(--danger); }
+  .loading { text-align: center; color: var(--muted); padding: 48px 0; }
+
+  .actions { display: flex; gap: 10px; margin-top: 20px; }
+  .actions[hidden] { display: none; }
+  .btn {
+    flex: 1 1 0; min-height: 48px; padding: 10px 14px; border-radius: 12px; border: 1px solid transparent;
+    font: inherit; font-weight: 600; cursor: pointer; touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn-primary { background: var(--btn-bg); color: var(--btn-ink); }
+  .btn-secondary { background: var(--btn2-bg); color: var(--btn2-ink); border-color: var(--line); }
+  .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  @media (hover: hover) { .btn:hover { filter: brightness(.94); } }
+  .btn:active { transform: scale(.98); }
+  .status { min-height: 1.4em; margin: 10px 0 0; text-align: center; color: var(--muted); font-size: .85rem; }
+
+  @media print {
+    :root { --paper: #fff; --ink: #000; --muted: #444; --line: #bbb; --accent: #000; --accent-soft: #fff; }
+    @page { margin: 12mm; }
+    body { background: #fff; color: #000; padding: 0; min-height: 0; }
+    .wrap { max-width: 120mm; }
+    .receipt { box-shadow: none; -webkit-mask: none; mask: none; padding: 0; border-radius: 0; }
+    .total { border: 1px solid #000; }
+    .eet-title::before { border: 1px solid #000; background: #fff; color: #000; }
+    .actions, .status { display: none !important; }
+    .items tr { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <main id="app" aria-live="polite" aria-busy="true">
+      <p class="loading">Načítám účtenku…</p>
+      <noscript>
+        <section class="message error">
+          <h1 class="message-title">Zapněte JavaScript</h1>
+          <p>Účtenka se zobrazuje přímo v prohlížeči a potřebuje k tomu JavaScript.</p>
+        </section>
+      </noscript>
+    </main>
+    <div class="actions" id="actions" hidden>
+      <button type="button" class="btn btn-primary" id="btn-print">Uložit / vytisknout</button>
+      <button type="button" class="btn btn-secondary" id="btn-share">Sdílet odkaz</button>
+    </div>
+    <p class="status" id="status" role="status"></p>
+  </div>
+  <script type="module" src="receipt.mjs"></script>
+</body>
+</html>
