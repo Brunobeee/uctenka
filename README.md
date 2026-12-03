@@ -38,7 +38,11 @@ Potřeba je Node 18 nebo novější.
 
 1. Repozitář `uctenka` na GitHubu, nahrát větev `main`.
 2. Settings → Pages → Source: *Deploy from a branch*, větev `main`, složka `/ (root)`.
-3. Stránka pak běží na <https://uctenka.laserbabik.cz/>. Soubor `.nojekyll` vypíná zpracování Jekyllem.
+3. Vlastní doména: Settings → Pages → Custom domain `uctenka.laserbabik.cz` (soubor `CNAME`),
+   v DNS (Cloudflare) záznam `CNAME uctenka → brunobeee.github.io` **bez proxy** (šedý mráček),
+   pak zapnout *Enforce HTTPS*.
+4. Stránka pak běží na <https://uctenka.laserbabik.cz/>; staré odkazy `brunobeee.github.io/uctenka/`
+   GitHub přesměruje (část za `#` prohlížeč zachová). Soubor `.nojekyll` vypíná zpracování Jekyllem.
 
 Ukázkový odkaz po zveřejnění:
 
