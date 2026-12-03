@@ -38,8 +38,8 @@ Potřeba je Node 18 nebo novější.
 
 1. Repozitář `uctenka` na GitHubu, nahrát větev `main`.
 2. Settings → Pages → Source: *Deploy from a branch*, větev `main`, složka `/ (root)`.
-3. Stránka pak běží na <https://brunobeee.github.io/uctenka/>. Soubor `.nojekyll` vypíná zpracování Jekyllem.
+3. Stránka pak běží na <https://uctenka.laserbabik.cz/>. Soubor `.nojekyll` vypíná zpracování Jekyllem.
 
 Ukázkový odkaz po zveřejnění:
 
-<https://brunobeee.github.io/uctenka/#1.JY87TsNAEIavspqWtTQz6_WrM6FASHRAQeTCeB0lsmOjxKQwQuICVJRULilyhFSbk3ASxtDMP-9v5hX2kC3hvvHT2PQHf1L7wU9d3YAGYhPaKE7EvWr7l7WfFGkVIStEdbnreig0DJABI0cBcYB8R2FmbIZ4gSRWJjuphwmTSeNYwq2EDwLozx-dP6pht_7fpGEjdywh75w_tjOetcVCL-H6cP4aXQmaNPFf5mbT-W_18_6ptv7k2n4uGSzkmBYytqihEjWiTmh5U9XKqLFULJRnyVSi9fy1qYwr05UNwtKJ4RUFpY1MkCZRGfFThXHqpHfxmFhLSDbGUFgJabjNFwTF2y8>
+<https://uctenka.laserbabik.cz/#1.JY87TsNAEIavspqWtTQz6_WrM6FASHRAQeTCeB0lsmOjxKQwQuICVJRULilyhFSbk3ASxtDMP-9v5hX2kC3hvvHT2PQHf1L7wU9d3YAGYhPaKE7EvWr7l7WfFGkVIStEdbnreig0DJABI0cBcYB8R2FmbIZ4gSRWJjuphwmTSeNYwq2EDwLozx-dP6pht_7fpGEjdywh75w_tjOetcVCL-H6cP4aXQmaNPFf5mbT-W_18_6ptv7k2n4uGSzkmBYytqihEjWiTmh5U9XKqLFULJRnyVSi9fy1qYwr05UNwtKJ4RUFpY1MkCZRGfFThXHqpHfxmFhLSDbGUFgJabjNFwTF2y8>

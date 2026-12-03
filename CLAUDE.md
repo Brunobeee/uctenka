@@ -1,6 +1,6 @@
 # Účtenka – elektronický doklad z QR kódu
 
-Statická stránka (GitHub Pages, `https://brunobeee.github.io/uctenka/`), která zobrazí účtenku
+Statická stránka (GitHub Pages, `https://uctenka.laserbabik.cz/`), která zobrazí účtenku
 z pokladny „Pokladna“ (sesterský projekt `~/Documents/Claude/pos`). Pokladna ukáže QR kód s odkazem
 `…/uctenka/#<payload>`, zákazník ho naskenuje a stránka účtenku vykreslí jen v telefonu.
 

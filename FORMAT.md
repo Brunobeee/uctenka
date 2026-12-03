@@ -3,7 +3,7 @@
 # Elektronická účtenka v QR kódu – formát v1
 
 Na přání zákazníka ukáže pokladna QR kód s adresou
-`<base_url>#<payload>`, např. `https://brunobeee.github.io/uctenka/#1.eJx…`.
+`<base_url>#<payload>`, např. `https://uctenka.laserbabik.cz/#1.eJx…`.
 Stránka (projekt `~/Documents/Claude/uctenka`, GitHub Pages) účtenku vykreslí **jen v prohlížeči**.
 Část za `#` se nikdy neposílá na server – nikde se nic neukládá.
 
@@ -45,7 +45,7 @@ Pokladna drží délku URL pod ~1 200 znaků; při přetečení zkrátí názvy 
 ## Doklad podle § 16 zákona o ochraně spotřebitele
 Datum prodeje, co a za kolik, jméno a příjmení / název, IČO a sídlo prodávajícího. Údaje prodávajícího
 se zadávají v Nastavení pokladny (klíče `receipt_seller_name`, `receipt_seller_ico`, `receipt_seller_address`,
-adresa stránky `receipt_base_url`, výchozí `https://brunobeee.github.io/uctenka/`).
+adresa stránky `receipt_base_url`, výchozí `https://uctenka.laserbabik.cz/`).
 
 ## Testovací vektor
 Údaje ve vektoru jsou smyšlené (IČO `12345678` neprojde kontrolní číslicí – pokladna by ho v Nastavení nepřijala).
